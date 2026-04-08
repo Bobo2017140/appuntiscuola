@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Un semplice sito per condividere i propri appunti.">
+    <title> Appunti Scuola - Il tuo compagno di studio </title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='https://bobo2017140.github.io/sito-scuola/' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1> Appunti Scuola </h1>
+                <p class="subtitle"> La tua piattaforma di studio personale </p>
+            </div>
+        </header>
+
+        <main>
+            <div class="sidebar">
+                <div class="controls">
+                    <h2> Materie </h2>
+                    <div class="subject-input-group">
+                        <input 
+                            type="text" 
+                            id="InputMateria" 
+                            placeholder="Aggiungi nuova materia..."
+                            class="input-field"
+                        >
+                        <button id="AggiungiMateriaBtn" class="btn btn-primary"> + Aggiungi </button>
+                    </div>
+                </div>
+
+                <div class="subjects-list" id="ListaMaterie">
+                    <!-- Le materie verranno inserite qui -->
+                </div>
+            </div>
+
+            <div class="notes-section">
+                <div class="notes-header">
+                    <h2 id="MateriaAttuale"> Seleziona una materia per iniziare </h2>
+                    <button id="EliminaMateriaBtn" class="btn btn-danger" style="display:none;"> Elimina Materia </button>
+                </div>
+
+                <div class="note-input-group">
+                    <input 
+                        type="text" 
+                        id="TitoloAppunti" 
+                        placeholder="Titolo appunti..."
+                        class="input-field"
+                        disabled
+                    >
+                    <textarea 
+                        id="ContenutoAppunti" 
+                        placeholder="Scrivi i tuoi appunti qui..."
+                        class="text-area"
+                        disabled
+                    ></textarea>
+
+                    <div class="attachment-controls">
+                        <div class="attachment-row">
+                            <input 
+                                type="file"
+                                id="InputUploadDocumento"
+                                accept=".pdf"
+                                class="input-field"
+                                disabled
+                            >
+                            <button id="AggiungiFileBtn" class="btn btn-secondary" disabled> Allega PDF </button>
+                        </div>
+                        <div class="attachment-row">
+                            <input 
+                                type="text"
+                                id="LinkDocInput"
+                                placeholder="Incolla link Google Docs..."
+                                class="input-field"
+                                disabled
+                            >
+                            <button id="AggiungiLinkBtn" class="btn btn-secondary" disabled> Allega link </button>
+                        </div>
+                        <div class="attachments-preview" id="AttachmentPreview">
+                            <!-- Il documento allegato verrà visualizzato qui -->
+                        </div>
+                    </div>
+
+                    <button id="CaricaAppuntiBtn" class="btn btn-primary" disabled> Salva appunti </button>
+                </div>
+
+                <div class="notes-list" id="ListaAppunti">
+                    <!-- Gli appunti verranno inseriti qui -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
